@@ -1,0 +1,60 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://www.thekaphisolutions.com/#organization",
+      "name": "The Kaphi Solutions",
+      "legalName": "The Kaphi Solutions India LLP",
+      "alternateName": [
+        "Kaphi Solutions",
+        "The Kaphi Solutions India LLP"
+      ],
+      "url": "https://www.thekaphisolutions.com/",
+      "description": "The Kaphi Solutions India LLP brings together coffee, tea and brewing equipment for cafés, offices and businesses in Bengaluru, Karnataka.",
+      "logo": "https://www.thekaphisolutions.com/assets/kaphi-gold-logo.webp",
+      "image": "https://www.thekaphisolutions.com/assets/machine-scene.webp",
+      "telephone": "+918050719520",
+      "email": "info@thekaphisolutions.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 1373, First Floor, 1st Main Road, Terige Bhavana Rd, 9th Block, Nagarbhavi",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "566072",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://maps.app.goo.gl/JSPRaYFYji4d8Awa6",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+918050719520",
+          "email": "info@thekaphisolutions.com",
+          "contactType": "Product and equipment enquiries",
+          "url": "https://www.thekaphisolutions.com/#contact"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+919738387992",
+          "email": "info@thekaphisolutions.com",
+          "contactType": "Product and equipment enquiries",
+          "url": "https://www.thekaphisolutions.com/#contact"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.thekaphisolutions.com/#website",
+      "url": "https://www.thekaphisolutions.com/",
+      "name": "The Kaphi Solutions",
+      "alternateName": [
+        "Kaphi Solutions",
+        "thekaphisolutions.com"
+      ],
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://www.thekaphisolutions.com/#organization"
+      }
+    }
+  ]
+}

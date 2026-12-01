@@ -36,6 +36,31 @@ const assert = require('node:assert/strict');
  assert.ok(machines.includes('<script src="brochure-popup.js?v=5" defer></script>'));
  assert.ok(machines.includes('class="text-link brochure-trigger"'));
  assert.ok(machines.includes('<form id="brochure-download-form">'));
+ const businessSchema = JSON.parse(fs.readFileSync(path.join(root, 'schema.jsonld'), 'utf8'));
+ assert.equal(businessSchema['@context'], 'https://schema.org');
+ const business = businessSchema['@graph'].find(node => node['@type'] === 'LocalBusiness');
+ const website = businessSchema['@graph'].find(node => node['@type'] === 'WebSite');
+ assert.equal(business.name, 'The Kaphi Solutions');
+ assert.equal(website.url, 'https://www.thekaphisolutions.com/');
+ assert.equal(website.publisher['@id'], business['@id']);
+ for (const file of ['index.html', 'about-us.html', 'products.html', 'machines.html', 'privacy-policy.html']) {
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  assert.ok(!html.includes('kaphi-solutions-complete.jeevanjai55.chatgpt.site'), `${file}: temporary SEO URL remains`);
+  const embedded = html.match(/<script id="business-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(embedded, `${file}: missing inline business schema`);
+  assert.deepEqual(JSON.parse(embedded[1]), businessSchema, `${file}: run node sync-schema.cjs`);
+  const nodes = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+   .flatMap(match => { const data = JSON.parse(match[1]); return data['@graph'] || [data]; });
+  assert.equal(nodes.filter(node => node['@id'] === website['@id']).length, 1, `${file}: conflicting website schemas`);
+  assert.equal(nodes.filter(node => node['@id'] === business['@id']).length, 1, `${file}: conflicting business schemas`);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+  assert.equal(canonical, website.url + (file === 'index.html' ? '' : file));
+ }
+ for (const file of ['robots.txt', 'sitemap.xml']) {
+  const content = fs.readFileSync(path.join(root, file), 'utf8');
+  assert.ok(content.includes(website.url), `${file}: public domain missing`);
+  assert.ok(!content.includes('chatgpt.site'), `${file}: temporary domain remains`);
+ }
  const { buildWhatsAppUrl } = await import('./dist/whatsapp-enquiry.mjs');
  const enquiryUrl = new URL(buildWhatsAppUrl({ interest: 'Coffee & tea', name: '  Asha  ', company: 'Kaphi', message: 'Please share details.' }));
  assert.equal(enquiryUrl.hostname, 'wa.me');

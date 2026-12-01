@@ -9,6 +9,7 @@ const mime = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
+  '.jsonld': 'application/ld+json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
@@ -25,7 +26,7 @@ const staticAssetExtensions = new Set(['.css', '.js', '.mjs', '.svg', '.webp', '
 
 function resolveCacheControl(filePath) {
   const extension = path.extname(filePath).toLowerCase();
-  if (extension === '.html') return 'public, max-age=300, must-revalidate';
+  if (extension === '.html' || extension === '.jsonld') return 'public, max-age=300, must-revalidate';
   if (staticAssetExtensions.has(extension)) return 'public, max-age=31536000, immutable';
   return 'no-store';
 }

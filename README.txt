@@ -15,5 +15,12 @@ Deployment notes:
 - The brochure popup opens automatically when the home or machines page loads until the visitor submits the form and starts a download. A browser-local preference then prevents it from automatically appearing on later visits; brochure links can still open it. The form requires name, email, and phone (business is optional); submitted details are not sent or stored, and email delivery is not configured.
 - The contact form prepares an enquiry in WhatsApp. Review the message and choose whether to send it; details are not stored by the website. Phone and WhatsApp contact links remain available.
 - If Google Sheets credentials were previously added to Vercel, remove GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_PRIVATE_KEY from Project Settings > Environment Variables, then redeploy. If the Google service account was created only for this site, remove its key or account in Google Cloud. Existing rows in any spreadsheet are not deleted by this code change.
-- The canonical URLs, sitemap, and structured data currently use the temporary chatgpt.site hostname. Update them to the final HTTPS domain before switching domains.
+- The canonical URLs, social metadata, sitemap and structured data use the confirmed public domain https://www.thekaphisolutions.com/.
 - Google Analytics is not enabled because no GA4 Measurement ID was provided. Verify the final domain in Search Console (DNS verification is suitable) after deployment.
+
+Search engine structured data:
+- Edit dist/schema.jsonld to maintain the business name, genuine alternate names, contact information and public website URL. Keep these details consistent with the visible website and company listings.
+- Run node sync-schema.cjs after changing the schema, then node verify.cjs. This embeds JSON-LD directly in the page HTML; the separate file alone is not enough for Google to read a page's structured data.
+- The preferred name is The Kaphi Solutions. The shorter name Kaphi Solutions and registered company name identify the same business. Unconfirmed misspellings are not added as business aliases.
+- Deploy the updated files, submit https://www.thekaphisolutions.com/sitemap.xml in Google Search Console, and request indexing of the home page. Schema helps identify the business; it does not guarantee a search position or a match for every misspelling.
+- References: https://developers.google.com/search/docs/appearance/site-names and https://developers.google.com/search/docs/appearance/structured-data/organization
