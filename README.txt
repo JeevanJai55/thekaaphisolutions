@@ -21,7 +21,7 @@ Deployment notes:
 Search engine structured data:
 - Edit dist/schema.jsonld to maintain the business name, genuine alternate names, contact information and public website URL. Keep these details consistent with the visible website and company listings.
 - Run node sync-schema.cjs after changing the schema, then node verify.cjs. This embeds JSON-LD directly in the page HTML; the separate file alone is not enough for Google to read a page's structured data.
-- The preferred name is The Kaphi Solutions. The shorter name Kaphi Solutions and registered company name identify the same business. Unconfirmed misspellings are not added as business aliases.
+- The preferred site name is The Kaphi Solutions, with Kaphi Solutions as the shorter website-name alternative. The business record contains ten owner-requested name, spacing and spelling variants in alternateName. The typo variants are configured aliases, not verified search-query data or a promise of ranking for those spellings. Google may ignore variants that it does not recognize as genuine business names.
 - Deploy the updated files, submit https://www.thekaphisolutions.com/sitemap.xml in Google Search Console, and request indexing of the home page. Schema helps identify the business; it does not guarantee a search position or a match for every misspelling.
 - References: https://developers.google.com/search/docs/appearance/site-names and https://developers.google.com/search/docs/appearance/structured-data/organization
 
