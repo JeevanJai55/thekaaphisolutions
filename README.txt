@@ -24,3 +24,11 @@ Search engine structured data:
 - The preferred name is The Kaphi Solutions. The shorter name Kaphi Solutions and registered company name identify the same business. Unconfirmed misspellings are not added as business aliases.
 - Deploy the updated files, submit https://www.thekaphisolutions.com/sitemap.xml in Google Search Console, and request indexing of the home page. Schema helps identify the business; it does not guarantee a search position or a match for every misspelling.
 - References: https://developers.google.com/search/docs/appearance/site-names and https://developers.google.com/search/docs/appearance/structured-data/organization
+
+Local search and Business Profile:
+- The correct Nagarbhavi PIN confirmed by the owner is 560072. Keep this consistent in the website, Google Business Profile and company listings.
+- The public Maps listing is The Kaphi Solutions, with category Coffee machine supplier. The structured data links this same listing and its map coordinates to the company website.
+- In Google Business Profile, correct the address PIN to 560072, add the public phone +91 80507 19520 if missing, confirm the website is https://www.thekaphisolutions.com/, and complete accurate hours and business information. These account settings cannot be changed by deploying website code.
+- Use the real business name The Kaphi Solutions. Keep category and service details in their own fields. The home, machines and products pages target the brand, coffee equipment and beverages in Bengaluru with descriptive text and page titles.
+- Search Console and Business Profile performance data are needed to measure visibility for the three brand searches separately from coffee-equipment and beverage searches. Rankings vary by relevance, distance and prominence; first place for everyone cannot be promised.
+- Google guidance: https://support.google.com/business/answer/7091 and https://support.google.com/business/answer/3038177

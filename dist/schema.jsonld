@@ -11,7 +11,7 @@
         "The Kaphi Solutions India LLP"
       ],
       "url": "https://www.thekaphisolutions.com/",
-      "description": "The Kaphi Solutions India LLP brings together coffee, tea and brewing equipment for cafés, offices and businesses in Bengaluru, Karnataka.",
+      "description": "The Kaphi Solutions India LLP is a coffee machine supplier in Bengaluru, offering bean-to-cup machines, filter coffee and tea systems, boilers, coffee, tea and other beverage products for businesses.",
       "logo": "https://www.thekaphisolutions.com/assets/kaphi-gold-logo.webp",
       "image": "https://www.thekaphisolutions.com/assets/machine-scene.webp",
       "telephone": "+918050719520",
@@ -21,10 +21,34 @@
         "streetAddress": "No. 1373, First Floor, 1st Main Road, Terige Bhavana Rd, 9th Block, Nagarbhavi",
         "addressLocality": "Bengaluru",
         "addressRegion": "Karnataka",
-        "postalCode": "566072",
+        "postalCode": "560072",
         "addressCountry": "IN"
       },
       "hasMap": "https://maps.app.goo.gl/JSPRaYFYji4d8Awa6",
+      "sameAs": [
+        "https://www.google.com/maps?cid=16239753307515271549"
+      ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 12.963809,
+        "longitude": 77.5127583
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Coffee equipment and beverage products",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Coffee machines and beverage equipment",
+            "url": "https://www.thekaphisolutions.com/machines.html"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Coffee, tea and beverage products",
+            "url": "https://www.thekaphisolutions.com/products.html"
+          }
+        ]
+      },
       "contactPoint": [
         {
           "@type": "ContactPoint",
