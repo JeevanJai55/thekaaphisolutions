@@ -1,5 +1,8 @@
 {
   "outputDirectory": "dist",
+  "functions": {
+    "api/brochure-leads.mjs": { "maxDuration": 30 }
+  },
   "headers": [
     {
       "source": "/schema.jsonld",

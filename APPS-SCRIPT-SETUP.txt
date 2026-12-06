@@ -1,0 +1,73 @@
+BROCHURE FORM: GOOGLE APPS SCRIPT CONNECTION
+
+Supplied deployment:
+https://script.google.com/macros/s/AKfycbw3GpLYq8BywjVatJqoylBtXgtP1e3q9b8yk2VHAcQ_UwzI9c7kSW2q02snal4Jswzn/exec
+
+Confirmed destination:
+https://docs.google.com/spreadsheets/d/1i4gA-dz_Asva1H_kSnVRnpCknhe3HLiJXiqDf52qZWE/edit
+
+Verified on 6 December 2026:
+The attached Apps Script project was updated to the companion Code.gs below.
+setupBrochureLeads completed successfully and the existing web app was updated
+to Version 2. The deployment ID and URL are unchanged. A labelled dummy lead
+sent through the website API returned HTTP 201 {"ok":true}; its row was visually
+confirmed in the Brochure leads tab. The original Sheet1 tab was preserved.
+The sheet's public Editor access was removed. General access is Restricted,
+and Google Sheets reports "Private to only me" for the company owner account.
+The clearly labelled TEST row remains as verification evidence.
+
+Maintaining or restoring the deployment
+1. Open the existing project in the Apps Script editor as the spreadsheet owner.
+2. Check its SpreadsheetApp.openById argument. Use the spreadsheet ID only:
+   1i4gA-dz_Asva1H_kSnVRnpCknhe3HLiJXiqDf52qZWE
+   Do not use the whole spreadsheet URL or the Apps Script deployment ID.
+   If your script reads the ID from a script property named key, set that
+   property to this spreadsheet ID or run the script's existing setup function.
+3. Alternatively, replace the existing Code.gs with the ready-to-use code in
+   integrations/google-apps-script/Code.gs. Keep only one doPost definition.
+   This version accepts both form-encoded and JSON bodies, validates fields,
+   prevents formula input, and avoids duplicate writes when a request is retried.
+4. Select setupBrochureLeads in the editor and run it once using the company
+   account that owns the spreadsheet. Review any Google permission prompt.
+   It creates a dedicated Brochure leads tab and header row, preserving other
+   tabs. If that tab already has a different layout, rename it before setup.
+5. Deploy > Manage deployments > select this web app > Edit > New version >
+   Deploy. Set Execute as Me and allow Anyone to submit. Editing source alone
+   does not update an existing /exec deployment. Reuse the existing deployment
+   so the URL stays the same.
+
+The companion script stores these columns:
+Lead ID | Submitted at (UTC) | Name | Email | Phone | Business | Page | Status |
+Notes | Consent
+Staff can change Status from New to Contacted, Qualified, Customer or Closed
+and use Notes for follow-up. No public endpoint returns the stored rows.
+
+Private access
+In Google Sheets > Share, keep General access set to Restricted. Invite named
+company/developer accounts as Viewer or Editor as appropriate. Allowing public
+form submissions to the web app does not require making the spreadsheet public.
+
+Website behavior
+- The browser submits JSON to /api/brochure-leads on its own website.
+- The server validates the request and forwards URL-encoded name, email, phone,
+  company, source, consent, consentVersion, requestId and formType fields to
+  Apps Script. Google redirects are followed on the server, avoiding browser
+  cross-origin restrictions. No visitor details are placed in URL query strings.
+- An explicit {"result":"success"}, {"status":"success"}, {"success":true} or
+  {"ok":true} is required. An error overrides any success flag. A 200 response
+  with HTML or an error object never starts the download or records completion.
+- Failed requests keep the form available for retry. No automatic write retries
+  are made. The companion script uses the same request ID to avoid duplicates.
+- No Google service-account credentials are needed in Vercel. Deploy the full
+  repository root with dist as output, so the api function is included.
+
+After future script changes
+Run the local preview with node preview.cjs. Submit a clearly labelled test
+using dummy contact details. Check the Brochure leads tab contains the submitted
+name, email, phone and business, and confirm the PDF follows the successful save.
+Keep test records clearly labelled. Publish website changes after confirming
+the complete save and download flow.
+
+References:
+https://developers.google.com/apps-script/guides/web
+https://developers.google.com/apps-script/guides/content

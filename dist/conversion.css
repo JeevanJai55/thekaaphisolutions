@@ -59,6 +59,10 @@ input,textarea,select{font-size:16px!important}
 .brochure-download-fields label span{float:right;color:#927e68;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:.5px}
 .brochure-download-fields input{display:block;width:100%;height:42px;margin-top:6px;padding:8px 10px;border:1px solid #d8cdbd;border-radius:2px;background:#fffdf9;color:#34271e;font-size:14px}
 .brochure-download-fields input:focus-visible{outline:2px solid #9a6438;outline-offset:2px}
+.brochure-download-consent{display:flex;align-items:flex-start;gap:10px;margin-top:20px;font-size:14px;line-height:1.6}
+.brochure-download-consent input{flex:0 0 auto;width:18px;height:18px;margin-top:3px;accent-color:#8c4f2d}
+.brochure-download-consent a{text-decoration:underline;text-underline-offset:3px}
+.brochure-download-dialog .brochure-download-error{margin-top:16px;padding:12px;border:1px solid #aa3830;border-radius:2px;background:#fff0ed;color:#872b23;font-size:14px}
 .brochure-download-dialog .brochure-download-notice{margin:18px 0 0;padding:12px;border-left:3px solid #b87942;background:#f0e8dc;font-size:12px}
 .brochure-download-dialog form>.button{width:100%;margin-top:20px;justify-content:center}
 .brochure-download-dialog #brochure-download-success{margin-top:22px}

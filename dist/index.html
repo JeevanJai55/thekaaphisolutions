@@ -239,8 +239,8 @@
 <link rel="stylesheet" href="visual-refresh.css">
 <link rel="stylesheet" href="reading.css">
 
-<link rel="stylesheet" href="conversion.css?v=6">
-<script src="brochure-popup.js?v=5" defer></script>
+<link rel="stylesheet" href="conversion.css?v=8">
+<script src="brochure-popup.js?v=7" defer></script>
 <script type="module" src="whatsapp-enquiry.mjs"></script>
 
 <script id="business-schema" type="application/ld+json">
@@ -488,18 +488,21 @@
   <p class="eyebrow">The Kaphi Solutions</p>
   <h2 id="brochure-download-title">Get your equipment brochure</h2>
   <p id="brochure-download-description">Enter your details to download the brochure.</p>
-  <form id="brochure-download-form">
+  <form id="brochure-download-form" method="post">
     <div class="brochure-download-fields">
       <label for="brochure-download-name">Your name <span>Required</span><input id="brochure-download-name" name="name" autocomplete="name" maxlength="100" required></label>
       <label for="brochure-download-email">Email <span>Required</span><input id="brochure-download-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
       <label for="brochure-download-phone">Phone <span>Required</span><input id="brochure-download-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" required></label>
       <label for="brochure-download-company">Business <span>Optional</span><input id="brochure-download-company" name="company" autocomplete="organization" maxlength="120"></label>
     </div>
-    <p class="brochure-download-notice">Email delivery is not configured yet. For now, your details are not sent or saved; the brochure downloads directly.</p>
-    <button class="button" type="submit">Continue to brochure <span aria-hidden="true">↓</span></button>
+    <div hidden aria-hidden="true"><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
+    <label class="brochure-download-consent"><input name="consent" type="checkbox" required><span>I agree to The Kaphi Solutions storing my details privately and contacting me about products and equipment. <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy policy<span class="sr-only"> (opens in a new tab)</span></a></span></label>
+    <p class="brochure-download-notice">Your details are saved for our authorized team to follow up. The brochure downloads directly.</p>
+    <p id="brochure-download-error" class="brochure-download-error" role="alert" hidden></p>
+    <button class="button" type="submit">Continue to brochure</button>
   </form>
   <div id="brochure-download-success" role="status" hidden>
-    <p>Your brochure download should begin now.</p>
+    <p>Your details have been saved. Your brochure download should begin now.</p>
     <a class="text-link" href="assets/kaphi-equipment-brochure.pdf" download="The-Kaphi-Solutions-Equipment-Brochure.pdf">Download again <span aria-hidden="true">↓</span></a>
   </div>
 </dialog>

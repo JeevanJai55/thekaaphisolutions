@@ -3,4 +3,6 @@ node_modules/
 Thumbs.db
 /kaphi-website-update.zip
 /update-package/
-/api/
+.env
+.env.*
+.vercel/

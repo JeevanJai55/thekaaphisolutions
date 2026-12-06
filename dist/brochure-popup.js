@@ -9,7 +9,9 @@ if (triggers.length && dialog && form) {
   const success = dialog.querySelector('#brochure-download-success');
   const close = dialog.querySelector('.close');
   const download = success?.querySelector('a');
-  if (!success || !close || !download) throw new Error('Brochure download dialog is incomplete.');
+  const submit = form.querySelector('button[type="submit"]');
+  const errorMessage = form.querySelector('#brochure-download-error');
+  if (!success || !close || !download || !submit || !errorMessage) throw new Error('Brochure download dialog is incomplete.');
 
   const hasCompletedDownload = () => {
     try {
@@ -39,13 +41,54 @@ if (triggers.length && dialog && form) {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => activeTrigger?.focus());
-  form.addEventListener('submit', event => {
+  let saving = false;
+  let lastPayload;
+  let requestId;
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (saving || !form.reportValidity()) return;
 
-    form.hidden = true;
-    success.hidden = false;
-    download.click();
-    rememberCompletedDownload();
+    const fields = new FormData(form);
+    const details = {
+      name: fields.get('name'), email: fields.get('email'), phone: fields.get('phone'),
+      company: fields.get('company'), consent: fields.get('consent') === 'on',
+      website: fields.get('website'), source: window.location.pathname
+    };
+    const payload = JSON.stringify(details);
+    const originalLabel = submit.textContent;
+    saving = true;
+    submit.disabled = true;
+    submit.textContent = 'Saving your details…';
+    form.setAttribute('aria-busy', 'true');
+    errorMessage.hidden = true;
+    errorMessage.textContent = '';
+    try {
+      if (payload !== lastPayload || !requestId) requestId = crypto.randomUUID();
+      lastPayload = payload;
+      const response = await fetch('/api/brochure-leads', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...details, requestId }),
+        signal: AbortSignal.timeout(35000)
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error(result.error || 'We could not save your details. Please try again.');
+      form.hidden = true;
+      success.hidden = false;
+      rememberCompletedDownload();
+      form.reset();
+      download.click();
+      download.focus();
+    } catch (error) {
+      errorMessage.textContent = ['TimeoutError', 'TypeError', 'SyntaxError'].includes(error.name)
+        ? 'We could not confirm your details were saved. Please try again, or call +91 80507 19520.'
+        : error.message;
+      errorMessage.hidden = false;
+    } finally {
+      saving = false;
+      submit.disabled = false;
+      submit.textContent = originalLabel;
+      form.removeAttribute('aria-busy');
+    }
   });
 }

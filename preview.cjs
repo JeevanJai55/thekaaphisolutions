@@ -42,12 +42,18 @@ function sendSecurityHeaders(res) {
   Object.entries(headers).forEach(([key, value]) => res.setHeader(key, value));
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   sendSecurityHeaders(res);
 
   let file;
   try {
-    file = path.resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
+    const pathname = new URL(req.url, 'http://localhost').pathname;
+    if (pathname === '/api/brochure-leads') {
+      const { default: handler } = await import('./api/brochure-leads.mjs');
+      await handler(req, res);
+      return;
+    }
+    file = path.resolve(root, '.' + decodeURIComponent(pathname));
   } catch {
     res.writeHead(400).end('Bad request');
     return;
